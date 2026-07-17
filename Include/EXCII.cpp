@@ -1,0 +1,236 @@
+#include <iostream>
+#include <string>
+
+class EXCII{
+
+// i know all are strings and thank you for suggestion but i know why i doing it
+// all the ansii codes and attributes relevant for the class
+private:
+    // base components
+    const char saperator = ';';
+    const char colorAttach = 'm';
+
+    // basic escapeSequence codes
+    const std::string openEscapeSequence = "\033[";
+
+    // color related escapeSequences (these are also atributes but higher class)
+        // 256 based colors
+        const std::string fg256Prefix = "38;5;";
+        const std::string bg256Prefix = "48;5;";
+        // true rgb colors
+        const std::string fgTrgbPrefix = "38;2;";
+        const std::string bgTrgbPrefix = "48;2;";
+
+    // these are standard16 colors which helps quiet a lot in work they get used with "m" after them.
+        // 16 standard foreground colors
+        const std::string standard16fgBlack = "30";
+        const std::string standard16fgRed = "31";
+        const std::string standard16fgGreen = "32";
+        const std::string standard16fgYellow = "33";
+        const std::string standard16fgBlue = "34";
+        const std::string standard16fgMagenta = "35";
+        const std::string standard16fgCyan = "36";
+        const std::string standard16fgWhite = "37";
+        const std::string standard16fgDefault = "39";
+        const std::string standard16fgBrightBlack = "90";
+        const std::string standard16fgBrightRed = "91";
+        const std::string standard16fgBrightGreen = "92";
+        const std::string standard16fgBrightYellow = "93";
+        const std::string standard16fgBrightBlue = "94";
+        const std::string standard16fgBrightMagenta = "95";
+        const std::string standard16fgBrightCyan = "96";
+        const std::string standard16fgBrightWhite = "97";
+
+        // 16 standard background colors
+        const std::string standard16bgBlack = "40";
+        const std::string standard16bgRed = "41";
+        const std::string standard16bgGreen = "42";
+        const std::string standard16bgYellow = "43";
+        const std::string standard16bgBlue = "44";
+        const std::string standard16bgMagenta = "45";
+        const std::string standard16bgCyan = "46";
+        const std::string standard16bgWhite = "47";
+        const std::string standard16bgDefault = "49";
+        const std::string standard16bgBrightBlack = "100";
+        const std::string standard16bgBrightRed = "101";
+        const std::string standard16bgBrightGreen = "102";
+        const std::string standard16bgBrightYellow = "103";
+        const std::string standard16bgBrightBlue = "104";
+        const std::string standard16bgBrightMagenta = "105";
+        const std::string standard16bgBrightCyan = "106";
+        const std::string standard16bgBrightWhite = "107";
+
+    // atrubtes\decoration realted attributes
+    const std::string attrReset = "0";
+    const std::string attrBold = "1";
+    const std::string attrDim = "2";
+    const std::string attrItalic = "3";
+    const std::string attrUnderline = "4";
+    const std::string attrSlowBlink = "5";
+    const std::string attrRapidBlink = "6";
+    const std::string attrInverse = "7";
+    const std::string attrHidden = "8";
+    const std::string attrStrikethrough = "9";
+    const std::string attrDoubleUnderline = "21";
+    const std::string attrNoBoldDim = "22";
+    const std::string attrNoItalic = "23";
+    const std::string attrNoUnderline = "24";
+    const std::string attrNoBlink = "25";
+    const std::string attrNoInverse = "27";
+    const std::string attrNoHidden = "28";
+    const std::string attrNoStrikethrough = "29";
+
+    // Cursor movement
+    const std::string cursorUp = "A";
+    const std::string cursorDown = "B";
+    const std::string cursorForward = "C";
+    const std::string cursorBack = "D";
+    const std::string cursorNextLine = "E";
+    const std::string cursorPrevLine = "F";
+    const std::string cursorHorizontalAbs = "G";
+    const std::string cursorPositionAttach = "H";  // Alternate: "f"
+    const std::string cursorSave = "s";
+    const std::string cursorRestore = "u";
+    const std::string cursorHide = "?25l";
+    const std::string cursorShow = "?25h";
+
+    // Screen manipulation
+    const std::string screenEraseToEnd = "0J";
+    const std::string screenEraseToStart = "1J";
+    const std::string screenEraseAll = "2J";
+    const std::string screenEraseScrollback = "3J";
+    const std::string lineEraseToEnd = "0K";
+    const std::string lineEraseToStart = "1K";
+    const std::string lineEraseAll = "2K";
+    const std::string scrollUp = "S";
+    const std::string scrollDown = "T";
+    const std::string lineInsert = "L";
+    const std::string lineDelete = "M";
+    const std::string charInsert = "@";
+    const std::string charDelete = "P";
+
+    // Terminal modes
+    const std::string modeAltScreenEnable = "?1049h";
+    const std::string modeAltScreenDisable = "?1049l";
+    const std::string modeLineWrapEnable = "?7h";
+    const std::string modeLineWrapDisable = "?7l";
+    const std::string modeBracketedPasteEnable = "?2004h";
+    const std::string modeBracketedPasteDisable = "?2004l";
+
+// relevant for internal structure to use RGB color
+public:
+    struct rgb
+    {
+        uint r,g,b;
+    };
+
+    enum standard16color{
+        RED,
+        BLACK,
+        GREEN,
+        YELLOW,
+        BLUE,
+        MAGENTA,
+        CYAN,
+        WHITE,
+        BRIGHT_RED,
+        BRIGHT_BLACK,
+        BRIGHT_GREEN,
+        BRIGHT_YELLOW,
+        BRIGHT_BLUE,
+        BRIGHT_MAGENTA,
+        BRIGHT_CYAN,
+        BRIGHT_WHITE
+    };
+
+// for internal abstraction functions to help in main abstractions    
+private:
+    // gen == generate
+    std::string genStandard16FgColor(standard16color color){
+        std::string colorStr;
+        switch(color){
+            case RED: colorStr = standard16fgRed; break;
+            case BLACK: colorStr = standard16fgBlack; break;
+            case GREEN: colorStr = standard16fgGreen; break;
+            case YELLOW: colorStr = standard16fgYellow; break;
+            case BLUE: colorStr = standard16fgBlue; break;
+            case MAGENTA: colorStr = standard16fgMagenta; break;
+            case CYAN: colorStr = standard16fgCyan; break;
+            case WHITE: colorStr = standard16fgWhite; break;
+            case BRIGHT_RED: colorStr = standard16fgBrightRed; break;
+            case BRIGHT_BLACK: colorStr = standard16fgBrightBlack; break;
+            case BRIGHT_GREEN: colorStr = standard16fgBrightGreen; break;
+            case BRIGHT_YELLOW: colorStr = standard16fgBrightYellow; break;
+            case BRIGHT_BLUE: colorStr = standard16fgBrightBlue; break;
+            case BRIGHT_MAGENTA: colorStr = standard16fgBrightMagenta; break;
+            case BRIGHT_CYAN: colorStr = standard16fgBrightCyan; break;
+            case BRIGHT_WHITE: colorStr = standard16fgBrightWhite; break;
+        }
+        return colorStr;
+    }
+
+    std::string genStandard16BgColor(standard16color color){
+        std::string colorStr;
+        switch(color){
+            case RED: colorStr = standard16bgRed; break;
+            case BLACK: colorStr = standard16bgBlack; break;
+            case GREEN: colorStr = standard16bgGreen; break;
+            case YELLOW: colorStr = standard16bgYellow; break;
+            case BLUE: colorStr = standard16bgBlue; break;
+            case MAGENTA: colorStr = standard16bgMagenta; break;
+            case CYAN: colorStr = standard16bgCyan; break;
+            case WHITE: colorStr = standard16bgWhite; break;
+            case BRIGHT_RED: colorStr = standard16bgBrightRed; break;
+            case BRIGHT_BLACK: colorStr = standard16bgBrightBlack; break;
+            case BRIGHT_GREEN: colorStr = standard16bgBrightGreen; break;
+            case BRIGHT_YELLOW: colorStr = standard16bgBrightYellow; break;
+            case BRIGHT_BLUE: colorStr = standard16bgBrightBlue; break;
+            case BRIGHT_MAGENTA: colorStr = standard16bgBrightMagenta; break;
+            case BRIGHT_CYAN: colorStr = standard16bgBrightCyan; break;
+            case BRIGHT_WHITE: colorStr = standard16bgBrightWhite; break;
+        }
+        return colorStr;
+    }
+
+    std::string genTrgbColor(rgb &color){
+        return
+            std::to_string(color.r)+';'+std::to_string(color.g)+';'+std::to_string(color.b);
+    }
+
+    std::string gen256Color(uint8_t &color){
+        return
+            std::to_string(color)+';';
+    }
+
+public:
+// trigger means to generate the escape sequence for the given color and return it as a string
+    std::string triggerStandard16FgColor(standard16color color){
+        return
+            openEscapeSequence + genStandard16FgColor(color) + colorAttach;
+    }
+    std::string triggerStandard16BgColor(standard16color color){
+        return
+            openEscapeSequence + genStandard16BgColor(color) + colorAttach;
+    }
+
+    std::string trigger256FgColor(uint8_t color){
+        return
+            openEscapeSequence + fg256Prefix + gen256Color(color) + colorAttach;
+    }
+    std::string trigger256BgColor(uint8_t color){
+        return
+            openEscapeSequence + bg256Prefix + gen256Color(color) + colorAttach;
+    }
+
+    std::string triggerTrgbFgColor(rgb color){
+        return
+            openEscapeSequence + fgTrgbPrefix + genTrgbColor(color) + colorAttach;
+    }
+    std::string triggerTrgbBgColor(rgb color){
+        return
+            openEscapeSequence + bgTrgbPrefix + genTrgbColor(color) + colorAttach;
+    }
+
+    
+    
+};
