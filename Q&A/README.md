@@ -1,3 +1,16 @@
+## >> What problem does EXCII actually solve?
+
+EXCII do solve the problem i faced suring learning the ansii codes and doing things with my terminal. I was tired of looking up the ANSI escape codes and trying to remember them. I wanted a library that would allow me to write terminal applications without having to deal with the low-level details of ANSI escape codes.
+
+so during quiet a many experiment and making akschitra i realised the core idea of string concatenation and how it can be used to build a mid-level abstraction for terminal programming. This led to the creation of EXCII, which provides a set of functions that generate ANSI escape sequences in a more readable and maintainable way.
+
+even though ESCII is not a complete terminal UI framework, it provides a foundation for building terminal applications by allowing developers to compose ANSI instructions in a more intuitive manner.
+
+each instruction become understandable and easy to use, making it easier to create terminal applications without having to deal with the low-level details of ANSI escape codes. and yet it makes code explainable and readable, which is a big win for maintainability.
+
+at the end of the day, i realised the need of it in my own projects and i wanted to share it with the world, so that other developers can benefit from it as well. so yeah it started from personal grudge with hardness of ncurses and raw ANSI escape codes, but it has grown into a useful tool for anyone who wants to make their own escape sequence based terminal abstractions and rendering protocols.
+
+---
 
 ## 1. Why is every function prefixed with `trigger`?
 
