@@ -152,7 +152,7 @@ private:
 
 public:
     // color related methods
-    
+
         // standard colors
         std::string triggerStandard16FgColor(standard16color color);
         std::string triggerStandard16BgColor(standard16color color);
@@ -167,14 +167,26 @@ public:
 
     // position realted methods 
 
-        // cursor row,col position
+        // cursor row,col position abstraction
         std::string triggerCursoPosition(pos position);
 
-        // cursor WASD positon movement
+        // cursor WASD positon movement abstraction
         std::string triggerCursorMoveForward(int colCount);
         std::string triggerCursorMoveBack(int colCount);
         std::string triggerCursorMoveUp(int rowCount);
         std::string triggerCursorMoveDown(int rowCount);
+
+        // cursor line Based abstraction
+        std::string triggerCursorMoveNextLine(int lineCount);
+        std::string triggerCursorMovePrevLine(int lineCount);
+
+        // cursor advacned abstraction
+        std::string triggerCursorHide();
+        std::string triggerCursorHideReverse();
+
+        // higher side abstraction
+        std::string triggerCursorRestore();
+        std::string triggerCursorSave();
 };
 
 #endif // EXCII_HPP

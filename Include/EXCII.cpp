@@ -280,5 +280,38 @@ public:
             return
                 openEscapeSequence + std::to_string(rowCount) + cursorDown;
         }
-    
+
+        // line based methods
+        std::string triggerCursorMoveNextLine(int lineCount){
+            if(lineCount<0)
+                return "";
+            return
+                openEscapeSequence + std::to_string(lineCount) + cursorNextLine;
+        }
+        std::string triggerCursorMovePrevLine(int lineCount){
+            if(lineCount<0)
+                return "";
+            return
+                openEscapeSequence + std::to_string(lineCount) + cursorPrevLine;
+        }
+
+        // Advanced cursor abstraction
+        std::string triggerCursorHide(){
+            return
+                openEscapeSequence + cursorHide;
+        }
+        std::string triggerCursorHideReverse(){
+            return
+                openEscapeSequence + cursorShow;
+        }
+
+        // high level color abstraction
+        std::string triggerCursorRestore(){
+            return
+                openEscapeSequence + cursorRestore;
+        }
+        std::string triggerCursorSave(){
+            return
+                openEscapeSequence + cursorSave;
+        }
 };
