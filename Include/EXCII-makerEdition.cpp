@@ -2,8 +2,9 @@
 #include <string>
 
 class EXCII{
-private:
 
+// all the ansii codes and attributes relevant for the class
+private:
     // base components
     static constexpr const char saperator = ';';
     static constexpr const char colorAttach = 'm';
@@ -107,6 +108,71 @@ private:
     static constexpr const char* charInsert = "@";
     static constexpr const char* charDelete = "P";
 
+    // Terminal modes
+    static constexpr const char* modeAltScreenEnable = "?1049h";
+    static constexpr const char* modeAltScreenDisable = "?1049l";
+    static constexpr const char* modeLineWrapEnable = "?7h";
+    static constexpr const char* modeLineWrapDisable = "?7l";
+    static constexpr const char* modeBracketedPasteEnable = "?2004h";
+    static constexpr const char* modeBracketedPasteDisable = "?2004l";
 
+// relevant for internal structure to use RGB color
+public:
+    struct rgb
+    {
+        uint r,g,b;
+    };
+
+    enum standard16color{
+        RED,
+        BLACK,
+        GREEN,
+        YELLOW,
+        BLUE,
+        MAGENTA,
+        CYAN,
+        WHITE,
+        BRIGHT_RED,
+        BRIGHT_BLACK,
+        BRIGHT_GREEN,
+        BRIGHT_YELLOW,
+        BRIGHT_BLUE,
+        BRIGHT_MAGENTA,
+        BRIGHT_CYAN,
+        BRIGHT_WHITE
+    };
+
+// for internal abstraction functions to help in main abstractions    
+private:
+    // gen == generate
+    std::string genStandard16Color(standard16color color){
+        std::string colorStr;
+        switch(color){
+            case RED: colorStr = standard16fgRed; break;
+            case BLACK: colorStr = standard16fgBlack; break;
+            case GREEN: colorStr = standard16fgGreen; break;
+            case YELLOW: colorStr = standard16fgYellow; break;
+            case BLUE: colorStr = standard16fgBlue; break;
+            case MAGENTA: colorStr = standard16fgMagenta; break;
+            case CYAN: colorStr = standard16fgCyan; break;
+            case WHITE: colorStr = standard16fgWhite; break;
+            case BRIGHT_RED: colorStr = standard16fgBrightRed; break;
+            case BRIGHT_BLACK: colorStr = standard16fgBrightBlack; break;
+            case BRIGHT_GREEN: colorStr = standard16fgBrightGreen; break;
+            case BRIGHT_YELLOW: colorStr = standard16fgBrightYellow; break;
+            case BRIGHT_BLUE: colorStr = standard16fgBrightBlue; break;
+            case BRIGHT_MAGENTA: colorStr = standard16fgBrightMagenta; break;
+            case BRIGHT_CYAN: colorStr = standard16fgBrightCyan; break;
+            case BRIGHT_WHITE: colorStr = standard16fgBrightWhite; break;
+        }
+        return colorStr;
+    }
+
+public:
+    std::string makeStandard16Color(standard16color color){
+        return
+            openEscapeSequence + genStandard16Color(color) + colorAttach;
+    }
+    
     
 };
