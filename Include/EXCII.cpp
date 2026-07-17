@@ -2,7 +2,6 @@
 #include <string>
 
 class EXCII{
-
 // i know all are strings and thank you for suggestion but i know why i doing it
 // all the ansii codes and attributes relevant for the class
 private:
@@ -218,29 +217,29 @@ private:
 public:
 // trigger means to generate the escape sequence for the given color and return it as a string
     // color related methods
-        std::string triggerStandard16FgColor(standard16color color){
+        std::string triggerColorFgStandard16(standard16color color){
             return
                 openEscapeSequence + genStandard16FgColor(color) + colorAttach;
         }
-        std::string triggerStandard16BgColor(standard16color color){
+        std::string triggerColorBgStandard16(standard16color color){
             return
                 openEscapeSequence + genStandard16BgColor(color) + colorAttach;
         }
 
-        std::string trigger256FgColor(uint8_t color){
+        std::string triggerColorFg256(uint8_t color){
             return
                 openEscapeSequence + fg256Prefix + gen256Color(color) + colorAttach;
         }
-        std::string trigger256BgColor(uint8_t color){
+        std::string triggerColorBg256(uint8_t color){
             return
                 openEscapeSequence + bg256Prefix + gen256Color(color) + colorAttach;
         }
 
-        std::string triggerTrgbFgColor(rgb color){
+        std::string triggerColorFgTrgb(rgb color){
             return
                 openEscapeSequence + fgTrgbPrefix + genTrgbColor(color) + colorAttach;
         }
-        std::string triggerTrgbBgColor(rgb color){
+        std::string triggerColorBgTrgb(rgb color){
             return
                 openEscapeSequence + bgTrgbPrefix + genTrgbColor(color) + colorAttach;
         }
@@ -314,4 +313,69 @@ public:
             return
                 openEscapeSequence + cursorSave;
         }
+
+    // screen realted methods
+        // erase abstractions
+        std::string triggerScreenEraseCursorToEnd(){
+            return
+                openEscapeSequence + screenEraseToEnd;
+        }
+        std::string triggerScreenEraseCursorToStart(){
+            return
+                openEscapeSequence + screenEraseToStart;
+        }
+        std::string triggerScreenEraseWhole(){
+            return
+                openEscapeSequence + screenEraseAll;
+        }
+        std::string triggerScreenEraseScrollbackHistory(){
+            return
+                openEscapeSequence + screenEraseScrollback;
+        }
+        // scroll based abstractions
+        std::string triggerScreenScrollUp(){
+            return
+                openEscapeSequence + scrollUp;
+        }
+        std::string triggerScreenScrollDown(){
+            return
+                openEscapeSequence + scrollDown;
+        }
+
+    // line realted methods
+        // erase line based abstractions
+        std::string triggerLineEraseCursorToEnd(){
+            return
+                openEscapeSequence + lineEraseToEnd;
+        }
+        std::string triggerLineEraseCursorToStart(){
+            return
+                openEscapeSequence + lineEraseToStart;
+        }
+        std::string triggerLineEraseeWhole(){
+            return
+                openEscapeSequence + lineEraseAll;
+        }
+
+        //inser based abs..
+        std::string triggerLineInsertBlank(){
+            return
+                openEscapeSequence + lineInsert;
+        }
+        std::string triggerlineDelete(){
+            return
+                openEscapeSequence + lineDelete;
+        }
+
+    // char related methods
+        std::string triggerCharacterInsertBlank(){
+            return 
+                openEscapeSequence + charInsert;
+        }
+        std::string triggerCharacterDelete(){
+            return
+                openEscapeSequence + charDelete;
+        }
+    
+    
 };

@@ -154,16 +154,16 @@ public:
     // color related methods
 
         // standard colors
-        std::string triggerStandard16FgColor(standard16color color);
-        std::string triggerStandard16BgColor(standard16color color);
+        std::string triggerColorFgStandard16(standard16color color);
+        std::string triggerColorBgStandard16(standard16color color);
 
         //256 bases color
-        std::string trigger256FgColor(uint8_t color);
-        std::string trigger256BgColor(uint8_t color);
+        std::string triggerColorFg256(uint8_t color);
+        std::string triggerColorBg256(uint8_t color);
 
         // Trgb bases color
-        std::string triggerTrgbFgColor(rgb color);
-        std::string triggerTrgbBgColor(rgb color);
+        std::string triggerColorFgTrgb(rgb color);
+        std::string triggerColorBgTrgb(rgb color);
 
     // position realted methods 
 
@@ -187,6 +187,32 @@ public:
         // higher side abstraction
         std::string triggerCursorRestore();
         std::string triggerCursorSave();
+
+    // screen related abs..
+        // erase abs...
+        std::string triggerScreenEraseCursorToEnd();
+        std::string triggerScreenEraseCursorToStart();
+        std::string triggerScreenEraseWhole();
+        std::string triggerScreenEraseScrollbackHistory();
+
+        // scroll based abs..
+        std::string triggerScreenScrollUp();
+        std::string triggerScreenScrollDown();
+
+    // Line based abs..
+        // erase based abs..
+        std::string triggerLineEraseCursorToEnd();
+        std::string triggerLineEraseCursorToStart();
+        std::string triggerLineEraseeWhole();
+
+        // insert based abs..
+        std::string triggerLineInsertBlank();
+        std::string triggerlineDelete();
+
+    // char based abs..
+        std::string triggerCharacterInsertBlank();
+        std::string triggerCharacterDelete();
+    
 };
 
 #endif // EXCII_HPP
