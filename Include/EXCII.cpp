@@ -124,6 +124,11 @@ public:
         uint r,g,b;
     };
 
+    struct pos
+    {
+        int row, col;
+    };
+
     enum standard16color{
         RED,
         BLACK,
@@ -194,43 +199,86 @@ private:
 
     std::string genTrgbColor(rgb &color){
         return
-            std::to_string(color.r)+';'+std::to_string(color.g)+';'+std::to_string(color.b);
+            std::to_string(color.r)+saperator+std::to_string(color.g)+saperator+std::to_string(color.b);
     }
 
     std::string gen256Color(uint8_t &color){
         return
-            std::to_string(color)+';';
+            std::to_string(color);
+    }
+
+    std::string genRowColCursorPosition(pos positon){
+        if(positon.row<0 || positon.col<0)
+            return "";
+
+        return
+            std::to_string(positon.row)+saperator+std::to_string(positon.col);
     }
 
 public:
 // trigger means to generate the escape sequence for the given color and return it as a string
-    std::string triggerStandard16FgColor(standard16color color){
-        return
-            openEscapeSequence + genStandard16FgColor(color) + colorAttach;
-    }
-    std::string triggerStandard16BgColor(standard16color color){
-        return
-            openEscapeSequence + genStandard16BgColor(color) + colorAttach;
-    }
+    // color related methods
+        std::string triggerStandard16FgColor(standard16color color){
+            return
+                openEscapeSequence + genStandard16FgColor(color) + colorAttach;
+        }
+        std::string triggerStandard16BgColor(standard16color color){
+            return
+                openEscapeSequence + genStandard16BgColor(color) + colorAttach;
+        }
 
-    std::string trigger256FgColor(uint8_t color){
-        return
-            openEscapeSequence + fg256Prefix + gen256Color(color) + colorAttach;
-    }
-    std::string trigger256BgColor(uint8_t color){
-        return
-            openEscapeSequence + bg256Prefix + gen256Color(color) + colorAttach;
-    }
+        std::string trigger256FgColor(uint8_t color){
+            return
+                openEscapeSequence + fg256Prefix + gen256Color(color) + colorAttach;
+        }
+        std::string trigger256BgColor(uint8_t color){
+            return
+                openEscapeSequence + bg256Prefix + gen256Color(color) + colorAttach;
+        }
 
-    std::string triggerTrgbFgColor(rgb color){
-        return
-            openEscapeSequence + fgTrgbPrefix + genTrgbColor(color) + colorAttach;
-    }
-    std::string triggerTrgbBgColor(rgb color){
-        return
-            openEscapeSequence + bgTrgbPrefix + genTrgbColor(color) + colorAttach;
-    }
+        std::string triggerTrgbFgColor(rgb color){
+            return
+                openEscapeSequence + fgTrgbPrefix + genTrgbColor(color) + colorAttach;
+        }
+        std::string triggerTrgbBgColor(rgb color){
+            return
+                openEscapeSequence + bgTrgbPrefix + genTrgbColor(color) + colorAttach;
+        }
 
-    
+    // position realted methods
+        // row,col position
+        std::string triggerCursoPosition(pos position){
+            return
+                openEscapeSequence + genRowColCursorPosition(position) + cursorPositionAttach;
+        }
+
+        // WASD level abstraction
+        std::string triggerCursorMoveForward(int colCount){
+            if(colCount<0)
+                return "";
+
+            return
+                openEscapeSequence + std::to_string(colCount) + cursorForward;
+        }
+        std::string triggerCursorMoveBack(int colCount){
+            if(colCount<0)
+                return "";
+
+            return
+                openEscapeSequence + std::to_string(colCount) + cursorBack;
+        }
+        std::string triggerCursorMoveUp(int rowCount){
+            if(rowCount<0)
+                return "";
+
+            return
+                openEscapeSequence + std::to_string(rowCount) + cursorUp;
+        }
+        std::string triggerCursorMoveDown(int rowCount){
+            if(rowCount<0)
+                return "";
+            return
+                openEscapeSequence + std::to_string(rowCount) + cursorDown;
+        }
     
 };

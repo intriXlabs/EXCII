@@ -119,6 +119,11 @@ public:
         uint8_t r, g, b;
     };
 
+    struct pos
+    {
+        int row, col;
+    };
+
     enum standard16color {
         RED,
         BLACK,
@@ -138,18 +143,38 @@ public:
         BRIGHT_WHITE
     };
 
-public:
+private:
     std::string genStandard16FgColor(standard16color color);
     std::string genStandard16BgColor(standard16color color);
     std::string genTrgbColor(rgb& color);
     std::string gen256Color(uint8_t& color);
+    std::string genRowColCursorPosition(pos positon);
 
-    std::string triggerStandard16FgColor(standard16color color);
-    std::string triggerStandard16BgColor(standard16color color);
-    std::string trigger256FgColor(uint8_t color);
-    std::string trigger256BgColor(uint8_t color);
-    std::string triggerTrgbFgColor(rgb color);
-    std::string triggerTrgbBgColor(rgb color);
+public:
+    // color related methods
+    
+        // standard colors
+        std::string triggerStandard16FgColor(standard16color color);
+        std::string triggerStandard16BgColor(standard16color color);
+
+        //256 bases color
+        std::string trigger256FgColor(uint8_t color);
+        std::string trigger256BgColor(uint8_t color);
+
+        // Trgb bases color
+        std::string triggerTrgbFgColor(rgb color);
+        std::string triggerTrgbBgColor(rgb color);
+
+    // position realted methods 
+
+        // cursor row,col position
+        std::string triggerCursoPosition(pos position);
+
+        // cursor WASD positon movement
+        std::string triggerCursorMoveForward(int colCount);
+        std::string triggerCursorMoveBack(int colCount);
+        std::string triggerCursorMoveUp(int rowCount);
+        std::string triggerCursorMoveDown(int rowCount);
 };
 
 #endif // EXCII_HPP
