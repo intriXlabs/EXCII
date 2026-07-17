@@ -7,7 +7,7 @@
 class EXCII {
 private:
     // base components
-    static constexpr char saperator = ';';
+    static constexpr char separator = ';';
     static constexpr char colorAttach = 'm';
 
     // basic escapeSequence codes
@@ -168,7 +168,7 @@ public:
     // position realted methods 
 
         // cursor row,col position abstraction
-        std::string triggerCursoPosition(pos position);
+        std::string triggerCursorPosition(pos position);
 
         // cursor WASD positon movement abstraction
         std::string triggerCursorMoveForward(int colCount);
@@ -182,7 +182,7 @@ public:
 
         // cursor advacned abstraction
         std::string triggerCursorHide();
-        std::string triggerCursorHideReverse();
+        std::string triggerCursorShow();
 
         // higher side abstraction
         std::string triggerCursorRestore();
@@ -203,16 +203,23 @@ public:
         // erase based abs..
         std::string triggerLineEraseCursorToEnd();
         std::string triggerLineEraseCursorToStart();
-        std::string triggerLineEraseeWhole();
+        std::string triggerLineEraseWhole();
 
         // insert based abs..
         std::string triggerLineInsertBlank();
-        std::string triggerlineDelete();
+        std::string triggerLineDelete();
 
     // char based abs..
         std::string triggerCharacterInsertBlank();
         std::string triggerCharacterDelete();
     
+    // terminal modes abs..
+        std::string triggerTerminalModeAltScreenEnable();
+        std::string triggerTerminalModeAltScreenDisable();
+        std::string triggerTerminalModeLineWrapEnable();
+        std::string triggerTerminalModeLineWrapDisable();
+        std::string triggerTerminalModeBracketedPasteEnable();
+        std::string triggerTerminalModeBracketedPasteDisable();
 };
 
 #endif // EXCII_HPP

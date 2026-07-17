@@ -2,7 +2,7 @@
 
 EXCII do solve the problem i faced suring learning the ansii codes and doing things with my terminal. I was tired of looking up the ANSI escape codes and trying to remember them. I wanted a library that would allow me to write terminal applications without having to deal with the low-level details of ANSI escape codes.
 
-so during quiet a many experiment and making akschitra i realised the core idea of string concatenation and how it can be used to build a mid-level abstraction for terminal programming. This led to the creation of EXCII, which provides a set of functions that generate ANSI escape sequences in a more readable and maintainable way.
+During the development of AksChitra and several other terminal experiments, I noticed a recurring pattern: every terminal operation eventually became a string. Once I realized those strings could be freely concatenated, buffered, and composed, the idea of a mid-level abstraction naturally emerged.
 
 even though ESCII is not a complete terminal UI framework, it provides a foundation for building terminal applications by allowing developers to compose ANSI instructions in a more intuitive manner.
 

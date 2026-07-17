@@ -6,7 +6,7 @@ class EXCII{
 // all the ansii codes and attributes relevant for the class
 private:
     // base components
-    const char saperator = ';';
+    const char separator = ';';
     const char colorAttach = 'm';
 
     // basic escapeSequence codes
@@ -198,7 +198,7 @@ private:
 
     std::string genTrgbColor(rgb &color){
         return
-            std::to_string(color.r)+saperator+std::to_string(color.g)+saperator+std::to_string(color.b);
+            std::to_string(color.r)+separator+std::to_string(color.g)+separator+std::to_string(color.b);
     }
 
     std::string gen256Color(uint8_t &color){
@@ -211,7 +211,7 @@ private:
             return "";
 
         return
-            std::to_string(positon.row)+saperator+std::to_string(positon.col);
+            std::to_string(positon.row)+separator+std::to_string(positon.col);
     }
 
 public:
@@ -246,7 +246,7 @@ public:
 
     // position realted methods
         // row,col position
-        std::string triggerCursoPosition(pos position){
+        std::string triggerCursorPosition(pos position){
             return
                 openEscapeSequence + genRowColCursorPosition(position) + cursorPositionAttach;
         }
@@ -299,7 +299,7 @@ public:
             return
                 openEscapeSequence + cursorHide;
         }
-        std::string triggerCursorHideReverse(){
+        std::string triggerCursorShow(){
             return
                 openEscapeSequence + cursorShow;
         }
@@ -333,13 +333,17 @@ public:
                 openEscapeSequence + screenEraseScrollback;
         }
         // scroll based abstractions
-        std::string triggerScreenScrollUp(){
+        std::string triggerScreenScrollUp(int lineCount){
+            if(lineCount<0)
+                return "";
             return
-                openEscapeSequence + scrollUp;
+                openEscapeSequence + std::to_string(lineCount) + scrollUp;
         }
-        std::string triggerScreenScrollDown(){
+        std::string triggerScreenScrollDown(int lineCount){
+            if(lineCount<0)
+                return "";
             return
-                openEscapeSequence + scrollDown;
+                openEscapeSequence + std::to_string(lineCount) + scrollDown;
         }
 
     // line realted methods
@@ -352,30 +356,62 @@ public:
             return
                 openEscapeSequence + lineEraseToStart;
         }
-        std::string triggerLineEraseeWhole(){
+        std::string triggerLineEraseWhole(){
             return
                 openEscapeSequence + lineEraseAll;
         }
 
         //inser based abs..
-        std::string triggerLineInsertBlank(){
+        std::string triggerLineInsertBlank(int lineCount){
+            if(lineCount<0)
+                return "";
             return
-                openEscapeSequence + lineInsert;
+                openEscapeSequence + std::to_string(lineCount) + lineInsert;
         }
-        std::string triggerlineDelete(){
+        std::string triggerLineDelete(int lineCount){
+            if(lineCount<0)
+                return "";
             return
-                openEscapeSequence + lineDelete;
+                openEscapeSequence + std::to_string(lineCount) + lineDelete;
         }
 
     // char related methods
-        std::string triggerCharacterInsertBlank(){
-            return 
-                openEscapeSequence + charInsert;
-        }
-        std::string triggerCharacterDelete(){
+        std::string triggerCharacterInsertBlank(int count){
+            if(count<0)
+                return "";
             return
-                openEscapeSequence + charDelete;
+                openEscapeSequence + std::to_string(count) + charInsert;
+        }
+        std::string triggerCharacterDelete(int count){
+            if(count<0)
+                return "";
+            return
+                openEscapeSequence + std::to_string(count) + charDelete;
         }
     
-    
+    // terminal modes abs..
+        std::string triggerTerminalModeAltScreenEnable(){
+            return
+                openEscapeSequence + modeAltScreenEnable;
+        }
+        std::string triggerTerminalModeAltScreenDisable(){
+            return
+                openEscapeSequence + modeAltScreenDisable;
+        }
+        std::string triggerTerminalModeLineWrapEnable(){
+            return
+                openEscapeSequence + modeLineWrapEnable;
+        }
+        std::string triggerTerminalModeLineWrapDisable(){
+            return
+                openEscapeSequence + modeLineWrapDisable;
+        }
+        std::string triggerTerminalModeBracketedPasteEnable(){
+            return
+                openEscapeSequence + modeBracketedPasteEnable;
+        }
+        std::string triggerTerminalModeBracketedPasteDisable(){
+            return
+                openEscapeSequence + modeBracketedPasteDisable;
+        }
 };
