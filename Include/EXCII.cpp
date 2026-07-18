@@ -243,6 +243,10 @@ public:
             return
                 openEscapeSequence + bgTrgbPrefix + genTrgbColor(color) + colorAttach;
         }
+        std::string triggerColorReset(){
+            return
+                openEscapeSequence + attrReset;
+        }
 
     // position realted methods
         // row,col position
@@ -414,4 +418,79 @@ public:
             return
                 openEscapeSequence + modeBracketedPasteDisable;
         }
+
+    // style based abs..
+
+        std::string triggerStyleReset(){
+            return
+                openEscapeSequence + attrReset;
+        }
+        std::string triggerStyleBold(){
+            return
+                openEscapeSequence + attrBold;
+        }
+        std::string triggerStyleDim(){
+            return
+                openEscapeSequence + attrDim;
+        }
+        std::string triggerStyleItalic(){
+            return
+                openEscapeSequence + attrItalic;
+        }
+        std::string triggerStyleUnderline(){
+            return
+                openEscapeSequence + attrUnderline;
+        }
+        std::string triggerStyleSlowBlink(){
+            return
+                openEscapeSequence + attrSlowBlink;
+        }
+        std::string triggerStyleRapidBlink(){
+            return
+                openEscapeSequence + attrRapidBlink;
+        }
+        std::string triggerStyleInverse(){
+            return
+                openEscapeSequence + attrInverse;
+        }
+        std::string triggerStyleHidden(){
+            return
+                openEscapeSequence + attrHidden;
+        }
+        std::string triggerStyleStrikethrough(){
+            return
+                openEscapeSequence + attrStrikethrough;
+        }
+        std::string triggerStyleDoubleUnderline(){
+            return
+                openEscapeSequence + attrDoubleUnderline;
+        }std::string triggerStyleNoBoldDim(){
+            return
+                openEscapeSequence + attrNoBoldDim;
+        }
+        std::string triggerStyleNoItalic(){
+            return
+                openEscapeSequence + attrNoItalic;
+        }
+        std::string triggerStyleNoUnderLine(){
+            return
+                openEscapeSequence +attrNoUnderline;
+        }
+        std::string triggerStyleNoBlink(){
+            return
+                openEscapeSequence + attrNoBlink;
+        }
+        std::string triggerStyleNoInverse(){
+            return
+                openEscapeSequence + attrNoInverse;
+        }
+        std::string triggerStyleNoHidden(){
+            return
+                openEscapeSequence + attrNoHidden;
+        }
+        std::string triggerStyleNoStrikethrough(){
+            return
+                openEscapeSequence + attrNoStrikethrough;
+        }
+
 };

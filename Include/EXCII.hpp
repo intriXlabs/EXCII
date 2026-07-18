@@ -165,6 +165,9 @@ public:
         std::string triggerColorFgTrgb(rgb color);
         std::string triggerColorBgTrgb(rgb color);
 
+        // color reset
+        std::string triggerColorReset();
+
     // position realted methods 
 
         // cursor row,col position abstraction
@@ -220,6 +223,26 @@ public:
         std::string triggerTerminalModeLineWrapDisable();
         std::string triggerTerminalModeBracketedPasteEnable();
         std::string triggerTerminalModeBracketedPasteDisable();
+
+    // stye related
+        std::string triggerStyleReset();
+        std::string triggerStyleBold();
+        std::string triggerStyleDim();
+        std::string triggerStyleItalic();
+        std::string triggerStyleUnderline();
+        std::string triggerStyleSlowBlink();
+        std::string triggerStyleRapidBlink();
+        std::string triggerStyleInverse();
+        std::string triggerStyleHidden();
+        std::string triggerStyleStrikethrough();
+        std::string triggerStyleDoubleUnderline();
+        std::string triggerStyleNoBoldDim();
+        std::string triggerStyleNoItalic();
+        std::string triggerStyleNoUnderLine();
+        std::string triggerStyleNoBlink();
+        std::string triggerStyleNoInverse();
+        std::string triggerStyleNoHidden();
+        std::string triggerStyleNoStrikethrough();
 };
 
 #endif // EXCII_HPP
