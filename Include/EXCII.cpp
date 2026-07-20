@@ -245,7 +245,7 @@ public:
         }
         std::string triggerColorReset(){
             return
-                openEscapeSequence + attrReset;
+                openEscapeSequence + attrReset + colorAttach;
         }
 
     // position realted methods
