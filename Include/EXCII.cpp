@@ -7,7 +7,7 @@ class EXCII{
 private:
     // base components
     const char separator = ';';
-    const char colorAttach = 'm';
+    const char colorAndStyleAttach = 'm';
 
     // basic escapeSequence codes
     const std::string openEscapeSequence = "\033[";
@@ -219,33 +219,33 @@ public:
     // color related methods
         std::string triggerColorFgStandard16(standard16color color){
             return
-                openEscapeSequence + genStandard16FgColor(color) + colorAttach;
+                openEscapeSequence + genStandard16FgColor(color) + colorAndStyleAttach;
         }
         std::string triggerColorBgStandard16(standard16color color){
             return
-                openEscapeSequence + genStandard16BgColor(color) + colorAttach;
+                openEscapeSequence + genStandard16BgColor(color) + colorAndStyleAttach;
         }
 
         std::string triggerColorFg256(uint8_t color){
             return
-                openEscapeSequence + fg256Prefix + gen256Color(color) + colorAttach;
+                openEscapeSequence + fg256Prefix + gen256Color(color) + colorAndStyleAttach;
         }
         std::string triggerColorBg256(uint8_t color){
             return
-                openEscapeSequence + bg256Prefix + gen256Color(color) + colorAttach;
+                openEscapeSequence + bg256Prefix + gen256Color(color) + colorAndStyleAttach;
         }
 
         std::string triggerColorFgTrgb(rgb color){
             return
-                openEscapeSequence + fgTrgbPrefix + genTrgbColor(color) + colorAttach;
+                openEscapeSequence + fgTrgbPrefix + genTrgbColor(color) + colorAndStyleAttach;
         }
         std::string triggerColorBgTrgb(rgb color){
             return
-                openEscapeSequence + bgTrgbPrefix + genTrgbColor(color) + colorAttach;
+                openEscapeSequence + bgTrgbPrefix + genTrgbColor(color) + colorAndStyleAttach;
         }
         std::string triggerColorReset(){
             return
-                openEscapeSequence + attrReset + colorAttach;
+                openEscapeSequence + attrReset + colorAndStyleAttach;
         }
 
     // position realted methods
@@ -423,74 +423,74 @@ public:
 
         std::string triggerStyleReset(){
             return
-                openEscapeSequence + attrReset;
+                openEscapeSequence + attrReset + colorAndStyleAttach;
         }
         std::string triggerStyleBold(){
             return
-                openEscapeSequence + attrBold;
+                openEscapeSequence + attrBold + colorAndStyleAttach;
         }
         std::string triggerStyleDim(){
             return
-                openEscapeSequence + attrDim;
+                openEscapeSequence + attrDim + colorAndStyleAttach;
         }
         std::string triggerStyleItalic(){
             return
-                openEscapeSequence + attrItalic;
+                openEscapeSequence + attrItalic + colorAndStyleAttach;
         }
         std::string triggerStyleUnderline(){
             return
-                openEscapeSequence + attrUnderline;
+                openEscapeSequence + attrUnderline + colorAndStyleAttach;
         }
         std::string triggerStyleSlowBlink(){
             return
-                openEscapeSequence + attrSlowBlink;
+                openEscapeSequence + attrSlowBlink + colorAndStyleAttach;
         }
         std::string triggerStyleRapidBlink(){
             return
-                openEscapeSequence + attrRapidBlink;
+                openEscapeSequence + attrRapidBlink + colorAndStyleAttach;
         }
         std::string triggerStyleInverse(){
             return
-                openEscapeSequence + attrInverse;
+                openEscapeSequence + attrInverse + colorAndStyleAttach;
         }
         std::string triggerStyleHidden(){
             return
-                openEscapeSequence + attrHidden;
+                openEscapeSequence + attrHidden + colorAndStyleAttach;
         }
         std::string triggerStyleStrikethrough(){
             return
-                openEscapeSequence + attrStrikethrough;
+                openEscapeSequence + attrStrikethrough + colorAndStyleAttach;
         }
         std::string triggerStyleDoubleUnderline(){
             return
-                openEscapeSequence + attrDoubleUnderline;
+                openEscapeSequence + attrDoubleUnderline + colorAndStyleAttach;
         }std::string triggerStyleNoBoldDim(){
             return
-                openEscapeSequence + attrNoBoldDim;
+                openEscapeSequence + attrNoBoldDim + colorAndStyleAttach;
         }
         std::string triggerStyleNoItalic(){
             return
-                openEscapeSequence + attrNoItalic;
+                openEscapeSequence + attrNoItalic + colorAndStyleAttach;
         }
         std::string triggerStyleNoUnderLine(){
             return
-                openEscapeSequence +attrNoUnderline;
+                openEscapeSequence +attrNoUnderline + colorAndStyleAttach;
         }
         std::string triggerStyleNoBlink(){
             return
-                openEscapeSequence + attrNoBlink;
+                openEscapeSequence + attrNoBlink + colorAndStyleAttach;
         }
         std::string triggerStyleNoInverse(){
             return
-                openEscapeSequence + attrNoInverse;
+                openEscapeSequence + attrNoInverse + colorAndStyleAttach;
         }
         std::string triggerStyleNoHidden(){
             return
-                openEscapeSequence + attrNoHidden;
+                openEscapeSequence + attrNoHidden + colorAndStyleAttach;
         }
         std::string triggerStyleNoStrikethrough(){
             return
-                openEscapeSequence + attrNoStrikethrough;
+                openEscapeSequence + attrNoStrikethrough + colorAndStyleAttach;
         }
 
 };
