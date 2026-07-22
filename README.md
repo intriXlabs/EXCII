@@ -1,7 +1,7 @@
 
 ---
 # <center> EXCII </center>
-<center> A cross-Langauge cross-Terminal framework which targets to make ansii control a explainable, understandable, and workable without excessive mental load.  </center>
+<center> A cross-Langauge cross-Terminal Framework which targets to make ansii control a explainable, understandable, and workable without excessive mental load.  </center>
 
 ---
 ### Table of Contents
