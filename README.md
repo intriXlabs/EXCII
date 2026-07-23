@@ -14,11 +14,11 @@
 - Roadmap
 - License
 ---
-## What is EXCII:
+## What is EXCII :
 EXCII is a framework which targets to make ansii explainable with verbose and proper naming, proper division, trees and more.
 
 ---
-## Why EXCII?
+## Why EXCII ?
 
 Throughout the evolution of terminal emulators, one thing has remained constant: **ANSI escape sequences**.
 
