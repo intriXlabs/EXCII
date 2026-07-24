@@ -120,7 +120,7 @@ private:
 public:
     struct rgb
     {
-        uint r,g,b;
+        uint8_t r,g,b;
     };
 
     struct pos
