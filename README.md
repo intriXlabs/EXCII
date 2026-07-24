@@ -51,3 +51,13 @@ one big instruction set is work as a command to display to do something. which k
 each function in EXCII does return this instruction as string for later instruction sets.
 
 ---
+
+# excii's core values
+excii shares dna with unix philosophy, which is to make each function do one thing and do it well. this is the core value of excii.
+what excii does is to make each function do one thing and do it well, which is to return a string of ansi escape sequence. this is the core value of excii.
+as a wrapper it behaves very well and introduce a well explainable and understandable interface to work with ansi escape sequence. this is the core value of excii.
+
+---
+
+# excii's future
+for now escii is under developement and it is not yet stable. but the future of excii is to make it a cross language framework which can be used in any programming language and any terminal emulator (mostly). the future of excii is to make it a cross platform framework which can be used in any operating system and any terminal emulator. the future of excii is to make it a cross platform framework which can be used in any programming language and any terminal emulator. the future of excii is to make it a cross platform framework which can be used in any programming language and any terminal emulator.
