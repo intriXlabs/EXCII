@@ -56,7 +56,7 @@ EXCII exists to make ANSI programming:
 * easier to maintain
 * easier to read
 
-Instead of remembering numeric escape codes, developers work with descriptive APIs.
+Instead of remembering numeric escape codes, developers work with descriptive APIs which work quiet well.
 
 ---
 
