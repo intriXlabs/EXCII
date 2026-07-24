@@ -14,6 +14,8 @@ private:
         int length;
         colorRGB color;
     };
+    bool resetColorArgument = true;
+
 private:
     colorRGB hexToRGB(std::string hexColor){
         if(hexColor.empty()) {
@@ -41,11 +43,19 @@ private:
     }
 
 public:
+    void setResetColorArgument(bool reset) {
+        resetColorArgument = reset;
+    }
+
     int renderColorString(std::string str, std::string hexColor = "#ffffff"){
         colorRGB color = hexToRGB(hexColor);
         EXCII::rgb rgbColor = {color.r, color.g, color.b};
 
-        std::cout << excii.triggerColorFgTrgb(rgbColor) << str << excii.triggerColorReset() << std::flush;
+        std::cout << excii.triggerColorFgTrgb(rgbColor) << str;
+        if(this->resetColorArgument) {
+            std::cout << excii.triggerColorReset();
+        }
+        std::cout << std::flush;
         return 0;
     }
 
@@ -68,7 +78,9 @@ public:
             output += excii.triggerColorFgTrgb(rgbColor);
             output += str[i];
         }
-        output += excii.triggerColorReset();
+        if(this->resetColorArgument) {
+            output += excii.triggerColorReset();
+        }
         std::cout << output << std::flush;
         return 0;
     }
@@ -88,7 +100,9 @@ public:
             output += excii.triggerColorFgTrgb(rgbColor);
             output += str[i];
         }
-        output += excii.triggerColorReset();
+        if(this->resetColorArgument) {
+            output += excii.triggerColorReset();
+        }
         std::cout << output << std::flush;
         return 0;
     }
@@ -106,7 +120,10 @@ public:
         };
 
         if(str.empty()) {
-            std::cout << excii.triggerColorReset() << std::flush;
+            if(this->resetColorArgument) {
+                std::cout << excii.triggerColorReset();
+            }
+            std::cout << std::flush;
             return 0;
         }
 
@@ -145,34 +162,50 @@ public:
             appendColoredChar(str[currentIndex], defaultColor);
         }
 
-        output += excii.triggerColorReset();
+        if(this->resetColorArgument) {
+            output += excii.triggerColorReset();
+        }
         std::cout << output << std::flush;
         return 0;
     }
 
-    
+    int boldString(std::string str){
+        std::cout << excii.triggerStyleBold() << str;
+        if(this->resetColorArgument) {
+            std::cout << excii.triggerStyleReset();
+        }
+        std::cout << std::flush;
+        return 0;
+    }
+
+    int setBold(bool enable){
+        if(enable){
+            std::cout << excii.triggerStyleBold();
+        } else {
+            std::cout << excii.triggerStyleReset();
+        }
+        std::cout << std::flush;
+        return 0;
+    }
+
+    int setItalic(bool enable){
+        if(enable){
+            std::cout << excii.triggerStyleItalic();
+        } else {
+            std::cout << excii.triggerStyleReset();
+        }
+        std::cout << std::flush;
+        return 0;
+    }
+
+    int setUnderline(bool enable){
+        if(enable){
+            std::cout << excii.triggerStyleUnderline();
+        } else {
+            std::cout << excii.triggerStyleReset();
+        }
+        std::cout << std::flush;
+        return 0;
+    }
 
 };
-
-int main(){
-    exciiString exciiStr;
-    exciiStr.renderColorString("Hello, World!\n", "#ff5733"); // Example usage with a hex color
-    exciiStr.renderColorString("This is a test string.\n", "#00ff00");
-    exciiStr.renderColorString("Another string with a different color.\n", "#0000ff");
-    exciiStr.renderRainbowString("Rainbow Text Example\n");
-    exciiStr.renderGradientString("Gradient Text Example\n", "#ff0000", "#0000ff");
-    exciiStr.renderGradientString("Another Gradient Example\n", "#00ff00", "#ff00ff");
-    exciiStr.renderGradientString("Yet Another Gradient Example\n", "#ffff00", "#00ffff");
-    exciiStr.renderMultiColorSegmentString("Multi-Color Segment Example\n", {
-        {5, {255, 0, 0}},   // Red for "Multi"
-        {6, {0, 255, 0}},   // Green for "-Color"
-        {7, {0, 0, 255}}    // Blue for " Segment"
-    });
-    exciiStr.renderMultiColorSegmentString("Another Multi-Color Example\n", {
-        {7, {255, 165, 0}}, // Orange for "Another"
-        {6, {75, 0, 130}},  // Indigo for " Multi"
-        {8, {238, 130, 238}}},
-        "#00ffe1", true
-    );
-    return 0;
-}
