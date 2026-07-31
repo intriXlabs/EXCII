@@ -92,7 +92,7 @@ to be honest there is no roadmap for excii. you can do it the way you prefer. bu
 
 # License
 
-there is MIT license for excii. you can use it in your own project and modify it as you like. but it is recommended to give credit to excii and its author. you can find the license in LICENSE file.
+there is apache 2.0 license for excii. you can use it in your own project and modify it as you like. but it is recommended to give credit to excii and its author. you can find the license in LICENSE file.
 
 # End
 
