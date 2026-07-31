@@ -11,7 +11,7 @@
 #include <sys/ioctl.h>
 #include <unistd.h>
 
-class exciimd {
+class exciiMarkdown {
 private:
 	mutable EXCII excii;
 	struct TerminalSize {
@@ -763,12 +763,12 @@ private:
 
 public:
 	static void makeMD(const std::string& path) {
-		exciimd renderer;
+		exciiMarkdown renderer;
 		renderer.makeMDImpl(path);
 	}
 
 private:
-	exciimd() : terminalSize(getTerminalSize()) {}
+	exciiMarkdown() : terminalSize(getTerminalSize()) {}
 
 	void makeMDImpl(const std::string& path) {
 		std::string markdown;
@@ -889,6 +889,6 @@ private:
 };
 
 int main(){
-    exciimd::makeMD("test.md");
+    exciiMarkdown::makeMD("test.md");
     return 0;
 }
