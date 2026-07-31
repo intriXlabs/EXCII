@@ -61,3 +61,47 @@ as a wrapper it behaves very well and introduce a well explainable and understan
 
 # excii's future
 for now escii is under developement and it is not yet stable. but the future of excii is to make it a cross language framework which can be used in any programming language and any terminal emulator (mostly). the future of excii is to make it a cross platform framework which can be used in any operating system and any terminal emulator. the future of excii is to make it a cross platform framework which can be used in any programming language and any terminal emulator. the future of excii is to make it a cross platform framework which can be used in any programming language and any terminal emulator.
+
+---
+
+# features of excii
+
+features of excii depends mostly on the language and terminal support. but the core features of excii are:
+
+- cross language framework (almost)
+- cross terminal framework (almost)
+- cross platform framework (almost)
+
+-> almost because few languages and terminals are not yet supported but they will be supported in future.
+
+---
+
+# Documentation
+
+excii is well documented and the documentation is available in repository as well. mostly questions are answered in Q&A.md file. but for more detailed documentation, please refer to the documentation folder.
+
+the thing is that excii is combination of both: wrapper and philosophy arround it to provide a better experience to work with ansi escape sequence. wihich makes documentation more tricky.
+
+# Roadmap
+
+to be honest there is no roadmap for excii. you can do it the way you prefer. but i suggest to follow below path:
+1. learn the bassics of ansi escape sequence and how it works - graphical part, like what it show, don't learn exact codes yet.
+2. understand the naming and philosophy of naming, like why names are this way.
+3. understand trigger and how it works, like what is trigger and how it works along side other trigger methods.
+4. work with exciistr lib which is given in example to understand how it works and how to implement it in your own language.
+
+# License
+
+there is MIT license for excii. you can use it in your own project and modify it as you like. but it is recommended to give credit to excii and its author. you can find the license in LICENSE file.
+
+# end
+
+feel free to report any issue or bug in the repository. you can also contribute to excii by forking the repository and making a pull request. any contribution is welcome and appreciated.
+
+rules are strictly followed in this repository because excii is a framework which targets to make ansii explainable with verbose and proper naming, proper modeling - so each decision becomes important and should be taken seriously to develop it further.
+
+# from creator
+
+excii is not really something you can copy or paste right - it's a process to make a thing understandable - it is all about decisions and how to make them. so if you want to contribute to excii, please read the documentation and understand the philosophy behind it. then you can make your own decisions and contribute to excii.
+
+"a contribution to excii is a 10 times better than copy paste it and try to steal it - communities remember the decisions behind the code, not the code itself. feel free to reach intrixlabs for any questions or suggestions. we are always happy to help and discuss about excii and its future."
