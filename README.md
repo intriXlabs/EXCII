@@ -52,19 +52,19 @@ each function in EXCII does return this instruction as string for later instruct
 
 ---
 
-# excii's core values
+# Excii's core values
 excii shares dna with unix philosophy, which is to make each function do one thing and do it well. this is the core value of excii.
 what excii does is to make each function do one thing and do it well, which is to return a string of ansi escape sequence. this is the core value of excii.
 as a wrapper it behaves very well and introduce a well explainable and understandable interface to work with ansi escape sequence. this is the core value of excii.
 
 ---
 
-# excii's future
+# Excii's future
 for now escii is under developement and it is not yet stable. but the future of excii is to make it a cross language framework which can be used in any programming language and any terminal emulator (mostly). the future of excii is to make it a cross platform framework which can be used in any operating system and any terminal emulator. the future of excii is to make it a cross platform framework which can be used in any programming language and any terminal emulator. the future of excii is to make it a cross platform framework which can be used in any programming language and any terminal emulator.
 
 ---
 
-# features of excii
+# Features of excii
 
 features of excii depends mostly on the language and terminal support. but the core features of excii are:
 
@@ -94,13 +94,13 @@ to be honest there is no roadmap for excii. you can do it the way you prefer. bu
 
 there is MIT license for excii. you can use it in your own project and modify it as you like. but it is recommended to give credit to excii and its author. you can find the license in LICENSE file.
 
-# end
+# End
 
 feel free to report any issue or bug in the repository. you can also contribute to excii by forking the repository and making a pull request. any contribution is welcome and appreciated.
 
 rules are strictly followed in this repository because excii is a framework which targets to make ansii explainable with verbose and proper naming, proper modeling - so each decision becomes important and should be taken seriously to develop it further.
 
-# from creator
+# From Creator
 
 excii is not really something you can copy or paste right - it's a process to make a thing understandable - it is all about decisions and how to make them. so if you want to contribute to excii, please read the documentation and understand the philosophy behind it. then you can make your own decisions and contribute to excii.
 
